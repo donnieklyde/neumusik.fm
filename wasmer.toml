@@ -1,0 +1,24 @@
+[package]
+name = "peppendriver/neumusik-radio"
+version = "0.1.0"
+description = "Synchronized premium radio for Neumusik FM"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/peppendriver/neumusik-radio"
+
+[[module]]
+name = "server"
+source = "server/target/wasm32-wasmer-wasi/release/neumusik-radio.wasm"
+abi = "wasi"
+
+[[command]]
+name = "run"
+module = "server"
+runner = "wasi"
+
+[fs]
+"/public" = "public"
+"/metadata.json" = "public/metadata.json"
+
+[env]
+PORT = "8080"
