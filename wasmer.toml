@@ -16,6 +16,9 @@ name = "run"
 module = "server"
 runner = "wasi"
 
+#[command.annotations.wasi]
+#env = ["PORT=8080"]
+
 [fs]
 "/public" = "public"
 "/metadata.json" = "public/metadata.json"
